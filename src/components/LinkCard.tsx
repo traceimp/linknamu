@@ -3,14 +3,15 @@
 import type { LinkItem } from "@/data/profile";
 import LinkIcon from "./LinkIcon";
 
-type Props = LinkItem & { count?: number };
+type Props = LinkItem & { count: number; onVisit: (id: string) => void };
 
-export default function LinkCard({ id, title, url, count }: Props) {
+export default function LinkCard({ id, title, url, count, onVisit }: Props) {
   // 이동을 막지 않도록 keepalive 로 백그라운드 전송
   const record = () => {
     fetch(`/api/click/${id}`, { method: "POST", keepalive: true }).catch(
       () => {},
     );
+    onVisit(id);
   };
 
   return (
@@ -24,11 +25,9 @@ export default function LinkCard({ id, title, url, count }: Props) {
     >
       <LinkIcon id={id} />
       <span className="max-w-full truncate">{title}</span>
-      {count !== undefined && (
-        <span className="text-[11px] font-normal text-[#7d8b75] dark:text-[#a9b8a0]">
-          {count.toLocaleString("ko-KR")}회
-        </span>
-      )}
+      <span className="text-[11px] font-normal text-[#7d8b75] dark:text-[#a9b8a0]">
+        {count.toLocaleString("ko-KR")}회
+      </span>
     </a>
   );
 }

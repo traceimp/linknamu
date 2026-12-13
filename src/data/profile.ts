@@ -11,8 +11,9 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "김테스터",
-  bio: "세계 최강 바이브코더",
+  name: "알차게익은알밤",
+  bio: "요즘 AI 개발에 관심 많은 코딩 강사",
+  avatarUrl: "https://placehold.co/150x150/654109/white",
 };
 
 export const links: LinkItem[] = [

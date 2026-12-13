@@ -11,7 +11,7 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  name: "김클로",
+  name: "김테스터",
   bio: "세계 최강 바이브코더",
 };
 

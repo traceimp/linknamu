@@ -1,6 +1,7 @@
 "use client";
 
 import type { LinkItem } from "@/data/profile";
+import LinkIcon from "./LinkIcon";
 
 type Props = LinkItem & { count?: number };
 
@@ -21,7 +22,10 @@ export default function LinkCard({ id, title, url, count }: Props) {
       onAuxClick={record}
       className="flex w-full items-center justify-between rounded-2xl border border-neutral-300 px-5 py-4 font-medium transition hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md dark:border-neutral-700 dark:hover:border-emerald-400"
     >
-      <span>{title}</span>
+      <span className="flex items-center gap-3">
+        <LinkIcon id={id} />
+        {title}
+      </span>
       {count !== undefined && (
         <span className="text-sm font-normal text-neutral-500 dark:text-neutral-400">
           {count.toLocaleString("ko-KR")}회

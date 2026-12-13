@@ -20,14 +20,12 @@ export default function LinkCard({ id, title, url, count }: Props) {
       rel="noopener noreferrer"
       onClick={record}
       onAuxClick={record}
-      className="flex w-full items-center justify-between rounded-2xl border border-neutral-300 px-5 py-4 font-medium transition hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md dark:border-neutral-700 dark:hover:border-emerald-400"
+      className="flex h-full w-full flex-col items-center gap-2 rounded-2xl border border-white bg-white/85 px-1 py-4 text-center text-xs font-medium shadow-sm shadow-green-950/5 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:shadow-green-950/10 dark:border-white/10 dark:bg-white/5 dark:shadow-black/20 dark:hover:bg-white/10"
     >
-      <span className="flex items-center gap-3">
-        <LinkIcon id={id} />
-        {title}
-      </span>
+      <LinkIcon id={id} />
+      <span className="max-w-full truncate">{title}</span>
       {count !== undefined && (
-        <span className="text-sm font-normal text-neutral-500 dark:text-neutral-400">
+        <span className="text-[11px] font-normal text-[#7d8b75] dark:text-[#a9b8a0]">
           {count.toLocaleString("ko-KR")}회
         </span>
       )}
